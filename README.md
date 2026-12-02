@@ -24,7 +24,7 @@ pip install cattrs
 
 ## الكلمات اللي بتضيفها
 
-**145 عنصراً عربياً** (الدوال: 138، الثوابت: 7).
+**134 عنصراً عربياً** (الدوال: 127، الثوابت: 7).
 
 | الكلمة | تقابل في Python | النوع |
 |---|---|---|
@@ -41,7 +41,6 @@ pip install cattrs
 | `كاتس_بريكونف_توملكيت_كونفيجور_كونفيرتير` | `cattrs.preconf.tomlkit.configure_converter` | دالة |
 | `كاتس_بريكونف_توملكيت_ماك_كونفيرتير` | `cattrs.preconf.tomlkit.make_converter` | دالة |
 | `كاتس_بريكونف_تومليب_تومليب_كونفيرتير` | `cattrs.preconf.tomllib.TomllibConverter` | دالة |
-| `كاتس_بريكونف_تومليب_تومليب_كونفيرتير_دومبس` | `cattrs.preconf.tomllib.TomllibConverter.dumps` | دالة |
 | `كاتس_بريكونف_تومليب_تومليب_كونفيرتير_لودس` | `cattrs.preconf.tomllib.TomllibConverter.loads` | دالة |
 | `كاتس_بريكونف_تومليب_كونفيجور_كونفيرتير` | `cattrs.preconf.tomllib.configure_converter` | دالة |
 | `كاتس_بريكونف_تومليب_ماك_كونفيرتير` | `cattrs.preconf.tomllib.make_converter` | دالة |
@@ -58,17 +57,7 @@ pip install cattrs
 | `كاتس_بريكونف_مسجباك_مسجباك_كونفيرتير_دومبس` | `cattrs.preconf.msgpack.MsgpackConverter.dumps` | دالة |
 | `كاتس_بريكونف_مسجباك_مسجباك_كونفيرتير_لودس` | `cattrs.preconf.msgpack.MsgpackConverter.loads` | دالة |
 | `كاتس_بريكونف_هل_بريميتيف_ينوم` | `cattrs.preconf.is_primitive_enum` | دالة |
-| `كاتس_بريكونف_وجسون_كونفيجور_كونفيرتير` | `cattrs.preconf.ujson.configure_converter` | دالة |
-| `كاتس_بريكونف_وجسون_ماك_كونفيرتير` | `cattrs.preconf.ujson.make_converter` | دالة |
-| `كاتس_بريكونف_وجسون_وجسون_كونفيرتير` | `cattrs.preconf.ujson.UjsonConverter` | دالة |
-| `كاتس_بريكونف_وجسون_وجسون_كونفيرتير_دومبس` | `cattrs.preconf.ujson.UjsonConverter.dumps` | دالة |
-| `كاتس_بريكونف_وجسون_وجسون_كونفيرتير_لودس` | `cattrs.preconf.ujson.UjsonConverter.loads` | دالة |
 | `كاتس_بريكونف_وراب` | `cattrs.preconf.wrap` | دالة |
-| `كاتس_بريكونف_ورجسون_كونفيجور_كونفيرتير` | `cattrs.preconf.orjson.configure_converter` | دالة |
-| `كاتس_بريكونف_ورجسون_ماك_كونفيرتير` | `cattrs.preconf.orjson.make_converter` | دالة |
-| `كاتس_بريكونف_ورجسون_ورجسون_كونفيرتير` | `cattrs.preconf.orjson.OrjsonConverter` | دالة |
-| `كاتس_بريكونف_ورجسون_ورجسون_كونفيرتير_دومبس` | `cattrs.preconf.orjson.OrjsonConverter.dumps` | دالة |
-| `كاتس_بريكونف_ورجسون_ورجسون_كونفيرتير_لودس` | `cattrs.preconf.orjson.OrjsonConverter.loads` | دالة |
 | `كاتس_بريكونف_ونستروكتور_تاريخ_ووقت_اس_تيميستامب` | `cattrs.preconf.unstructure_datetime_as_timestamp` | دالة |
 | `كاتس_تيبيلياسيس_جلب_نوع_الياس_أساس` | `cattrs.typealiases.get_type_alias_base` | دالة |
 | `كاتس_تيبيلياسيس_نوع_الياس_ستروكتور_فاكتوري` | `cattrs.typealiases.type_alias_structure_factory` | دالة |
