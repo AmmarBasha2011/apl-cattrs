@@ -1,6 +1,6 @@
 """مولّد تلقائياً — مكتبة cattrs لـ APL.
 
-تحويل الكائنات.
+مكتبة cattrs — تحويل الكائنات للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية cattrs، وتُرجم كل اسم إلى مسار
 Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
@@ -9,6 +9,12 @@ Python كامل. كل عنصر يشير إلى كائن Python حقيقي في �
 import re
 
 CATTRS_FUNCS = {
+    "كاتس_بريكونف_بسون_أساس_85_بايتات": "cattrs.preconf.bson.Base85Bytes",
+    "كاتس_بريكونف_بسون_بسون_كونفيرتير": "cattrs.preconf.bson.BsonConverter",
+    "كاتس_بريكونف_بسون_بسون_كونفيرتير_دومبس": "cattrs.preconf.bson.BsonConverter.dumps",
+    "كاتس_بريكونف_بسون_بسون_كونفيرتير_لودس": "cattrs.preconf.bson.BsonConverter.loads",
+    "كاتس_بريكونف_بسون_كونفيجور_كونفيرتير": "cattrs.preconf.bson.configure_converter",
+    "كاتس_بريكونف_بسون_ماك_كونفيرتير": "cattrs.preconf.bson.make_converter",
     "كاتس_بريكونف_بيامل_بيامل_كونفيرتير": "cattrs.preconf.pyyaml.PyyamlConverter",
     "كاتس_بريكونف_بيامل_بيامل_كونفيرتير_دومبس": "cattrs.preconf.pyyaml.PyyamlConverter.dumps",
     "كاتس_بريكونف_بيامل_بيامل_كونفيرتير_لودس": "cattrs.preconf.pyyaml.PyyamlConverter.loads",
@@ -25,18 +31,37 @@ CATTRS_FUNCS = {
     "كاتس_بريكونف_جسون_كونفيجور_كونفيرتير": "cattrs.preconf.json.configure_converter",
     "كاتس_بريكونف_جسون_ماك_كونفيرتير": "cattrs.preconf.json.make_converter",
     "كاتس_بريكونف_فاليدات_تاريخ_ووقت": "cattrs.preconf.validate_datetime",
+    "كاتس_بريكونف_كبور_2_كبور_2_كونفيرتير": "cattrs.preconf.cbor2.Cbor2Converter",
+    "كاتس_بريكونف_كبور_2_كبور_2_كونفيرتير_دومبس": "cattrs.preconf.cbor2.Cbor2Converter.dumps",
+    "كاتس_بريكونف_كبور_2_كبور_2_كونفيرتير_لودس": "cattrs.preconf.cbor2.Cbor2Converter.loads",
+    "كاتس_بريكونف_كبور_2_كونفيجور_كونفيرتير": "cattrs.preconf.cbor2.configure_converter",
+    "كاتس_بريكونف_كبور_2_ماك_كونفيرتير": "cattrs.preconf.cbor2.make_converter",
     "كاتس_بريكونف_مسجباك_كونفيجور_كونفيرتير": "cattrs.preconf.msgpack.configure_converter",
     "كاتس_بريكونف_مسجباك_ماك_كونفيرتير": "cattrs.preconf.msgpack.make_converter",
     "كاتس_بريكونف_مسجباك_مسجباك_كونفيرتير": "cattrs.preconf.msgpack.MsgpackConverter",
     "كاتس_بريكونف_مسجباك_مسجباك_كونفيرتير_دومبس": "cattrs.preconf.msgpack.MsgpackConverter.dumps",
     "كاتس_بريكونف_مسجباك_مسجباك_كونفيرتير_لودس": "cattrs.preconf.msgpack.MsgpackConverter.loads",
+    "كاتس_بريكونف_وجسون_كونفيجور_كونفيرتير": "cattrs.preconf.ujson.configure_converter",
+    "كاتس_بريكونف_وجسون_ماك_كونفيرتير": "cattrs.preconf.ujson.make_converter",
+    "كاتس_بريكونف_وجسون_وجسون_كونفيرتير": "cattrs.preconf.ujson.UjsonConverter",
+    "كاتس_بريكونف_وجسون_وجسون_كونفيرتير_دومبس": "cattrs.preconf.ujson.UjsonConverter.dumps",
+    "كاتس_بريكونف_وجسون_وجسون_كونفيرتير_لودس": "cattrs.preconf.ujson.UjsonConverter.loads",
+    "كاتس_بريكونف_ورجسون_كونفيجور_كونفيرتير": "cattrs.preconf.orjson.configure_converter",
+    "كاتس_بريكونف_ورجسون_ماك_كونفيرتير": "cattrs.preconf.orjson.make_converter",
+    "كاتس_بريكونف_ورجسون_ورجسون_كونفيرتير": "cattrs.preconf.orjson.OrjsonConverter",
+    "كاتس_بريكونف_ورجسون_ورجسون_كونفيرتير_دومبس": "cattrs.preconf.orjson.OrjsonConverter.dumps",
+    "كاتس_بريكونف_ورجسون_ورجسون_كونفيرتير_لودس": "cattrs.preconf.orjson.OrjsonConverter.loads",
     "كاتس_جين_تيبيديكتس_جلب_انوتس": "cattrs.gen.typeddicts.get_annots",
     "كاتس_جين_تيبيديكتس_ماك_قاموس_ستروكتور_فن": "cattrs.gen.typeddicts.make_dict_structure_fn",
     "كاتس_جين_تيبيديكتس_ماك_قاموس_ونستروكتور_فن": "cattrs.gen.typeddicts.make_dict_unstructure_fn",
     "كاتس_جين_ماك_قاموس_ستروكتور_فن": "cattrs.gen.make_dict_structure_fn",
     "كاتس_جين_ماك_قاموس_ونستروكتور_فن": "cattrs.gen.make_dict_unstructure_fn",
+    "كاتس_جين_ماك_مابينج_ستروكتور_فن": "cattrs.gen.make_mapping_structure_fn",
+    "كاتس_جين_ماك_مابينج_ونستروكتور_فن": "cattrs.gen.make_mapping_unstructure_fn",
     "كاتس_جين_ماك_هيتيرو_صف_ونستروكتور_فن": "cattrs.gen.make_hetero_tuple_unstructure_fn",
+    "كاتس_جين_ماك_يتيرابل_ونستروكتور_فن": "cattrs.gen.make_iterable_unstructure_fn",
     "كاتس_جين_وفيريد": "cattrs.gen.override",
+    "كاتس_ديسامبيجواتورس_إنشاء_ونيق_فيلد_ديس_فونك": "cattrs.disambiguators.create_uniq_field_dis_func",
     "كاتس_ديسباتش_فونكتيون_ديسباتش": "cattrs.dispatch.FunctionDispatch",
     "كاتس_ديسباتش_فونكتيون_ديسباتش_انسخ_إلى": "cattrs.dispatch.FunctionDispatch.copy_to",
     "كاتس_ديسباتش_فونكتيون_ديسباتش_جلب_نوم_فنس": "cattrs.dispatch.FunctionDispatch.get_num_fns",
@@ -79,8 +104,10 @@ CATTRS_FUNCS = {
     "كاتس_كونفيرتيرس_كونفيرتير_جين_ونستروكتور_مابينج": "cattrs.converters.Converter.gen_unstructure_mapping",
     "كاتس_كونفيرتيرس_كونفيرتير_جين_ونستروكتور_هيتيرو_صف": "cattrs.converters.Converter.gen_unstructure_hetero_tuple",
     "كاتس_كونفيرتيرس_كونفيرتير_جين_ونستروكتور_يتيرابل": "cattrs.converters.Converter.gen_unstructure_iterable",
-    "كاتس_كونفيرتيرس_كونفيرتير_ريجيستير_ستروكتور_هوك_فاكتوري": "cattrs.converters.Converter.register_structure_hook_factory",
-    "كاتس_كونفيرتيرس_كونفيرتير_ريجيستير_ونستروكتور_هوك_فاكتوري": "cattrs.converters.Converter.register_unstructure_hook_factory",
+    "كاتس_كونفيرتيرس_هل_اترس_اتحاد": "cattrs.converters.is_attrs_union",
+    "كاتس_كونفيرتيرس_هل_اترس_اتحاد_ور_لاشيء": "cattrs.converters.is_attrs_union_or_none",
+    "كاتس_كونفيرتيرس_هل_ليتيرال_كونتينينج_ينومس": "cattrs.converters.is_literal_containing_enums",
+    "كاتس_كونفيرتيرس_هل_وبتيونال": "cattrs.converters.is_optional",
     "كاتس_كونفيرتيرس_ونستروكتور_ستراتيجي": "cattrs.converters.UnstructureStrategy",
     "كاتس_يرورس_أساس_فاليداتيون_خطأ": "cattrs.errors.BaseValidationError",
     "كاتس_يرورس_أساس_فاليداتيون_خطأ_ديريف": "cattrs.errors.BaseValidationError.derive",
@@ -99,12 +126,12 @@ CATTRS_CONSTS = {
     "كاتس_جين_تيبيديكتس_TYPE_تشيكينج": "cattrs.gen.typeddicts.TYPE_CHECKING",
 }
 
-IMPORT_MODULES = ['cattrs', 'cattrs.cols', 'cattrs.converters', 'cattrs.disambiguators', 'cattrs.dispatch', 'cattrs.enums', 'cattrs.errors', 'cattrs.fns', 'cattrs.gen', 'cattrs.gen.typeddicts', 'cattrs.literals', 'cattrs.preconf', 'cattrs.preconf.json', 'cattrs.preconf.msgpack', 'cattrs.preconf.orjson', 'cattrs.preconf.pyyaml', 'cattrs.preconf.tomlkit', 'cattrs.preconf.tomllib', 'cattrs.preconf.ujson', 'cattrs.subclasses', 'cattrs.typealiases', 'cattrs.types', 'cattrs.v']
+IMPORT_MODULES = ['cattrs', 'cattrs.converters', 'cattrs.disambiguators', 'cattrs.dispatch', 'cattrs.errors', 'cattrs.gen', 'cattrs.gen.typeddicts', 'cattrs.preconf', 'cattrs.preconf.bson', 'cattrs.preconf.cbor2', 'cattrs.preconf.json', 'cattrs.preconf.msgpack', 'cattrs.preconf.orjson', 'cattrs.preconf.pyyaml', 'cattrs.preconf.tomlkit', 'cattrs.preconf.ujson', 'cattrs.v']
 IMPORT_CHECK = r"(?<![\w.])(?:cattrs)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 CATTRS_HELP = [
-    "# cattrs - تحويل الكائنات",
+    "# cattrs - مكتبة cattrs — تحويل الكائنات للغة APL",
 ]
 
 _CATTRS_TOKEN = re.compile(
